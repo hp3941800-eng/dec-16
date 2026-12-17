@@ -1,5 +1,9 @@
 pipeline{
     agent any
+      triggers {
+        githubPush()            // start when GitHub sends a push event
+    }
+    
     environment {
         IMAGE_NAME='gokulnath8877/pipeline-16'
         DOCKERHUB=credentials('dockerhub-creds')
